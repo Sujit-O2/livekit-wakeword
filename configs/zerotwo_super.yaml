@@ -1,0 +1,109 @@
+# Super Powerful Zero Two Wake Word Config
+# Trains a high-accuracy "zero two" detector with multiple phrase variations
+model_name: zerotwo_super
+
+target_phrases:
+  - "zero two"
+  - "zerotwo"
+  - "zero two darling"
+  - "zero two baby"
+  - "zero two my love"
+  - "hey zero two"
+  - "oh zero two"
+  - "zero two come here"
+  - "zero two darlin"
+  - "zero two bae"
+  - "my zero two"
+  - "zero two chan"
+  - "onee chan"
+  - "darling zero two"
+
+# ============================================================================
+# Data Generation
+# ============================================================================
+n_samples: 20000
+n_samples_val: 4000
+n_background_samples: 5000
+n_background_samples_val: 1000
+tts_batch_size: 50
+
+custom_negative_phrases:
+  - "zero"
+  - "two"
+  - "hero two"
+  - "zero hero"
+  - "zero too"
+  - "hero to"
+  - "serenade"
+  - "zero two the"
+  - "say zero"
+  - "say two"
+  - "zero one"
+  - "zero three"
+  - "number two"
+  - "zero point"
+  - "hero two zero"
+  - "zero one two"
+  - "oh two"
+  - "hey hero"
+  - "zero two three"
+  - "say hello"
+  - "hey darling"
+  - "zero too baby"
+  - "hero to baby"
+  - "zero tow"
+  - "serenade baby"
+  - "hero to the"
+  - "zero two here"
+  - "two zero"
+  - "zero tu"
+  - "hi zero"
+  - "hey two"
+  - "hey hero two"
+
+# ============================================================================
+# TTS Parameters (maximum speaker diversity)
+# ============================================================================
+noise_scales: [0.98, 1.0]
+noise_scale_ws: [0.98, 1.0]
+length_scales: [0.8, 0.9, 1.0, 1.1, 1.2]
+slerp_weights: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+
+# ============================================================================
+# Paths
+# ============================================================================
+data_dir: ./data
+output_dir: ./output
+
+# ============================================================================
+# Augmentation (heavy for robustness)
+# ============================================================================
+augmentation:
+  clip_duration: 2.0
+  batch_size: 16
+  rounds: 3
+  background_paths: [./data/backgrounds]
+  rir_paths: [./data/rirs]
+
+# ============================================================================
+# Model Architecture (best accuracy)
+# ============================================================================
+model:
+  model_type: conv_attention
+  model_size: large
+
+# ============================================================================
+# Training (production-grade)
+# ============================================================================
+steps: 150000
+learning_rate: 0.0001
+weight_decay: 0.01
+label_smoothing: 0.05
+max_negative_weight: 5000
+target_fp_per_hour: 0.05
+
+batch_n_per_class:
+  positive: 50
+  adversarial_negative: 50
+  ACAV100M_sample: 1024
+  background_noise: 50

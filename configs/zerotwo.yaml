@@ -1,0 +1,100 @@
+# Zero Two Wake Word Config — POWERFUL Variant
+# High-accuracy "zero two" detector with 14 phrase variations,
+# adversarial negatives, heavy augmentation, and conv_attention large model.
+model_name: zerotwo
+
+target_phrases:
+  - "zero two"
+  - "zerotwo"
+  - "zero two darling"
+  - "zero two baby"
+  - "zero two my love"
+  - "zero two onee san"
+  - "hey zero two"
+  - "oh zero two"
+  - "zero two come here"
+  - "my zero two"
+  - "darling zero two"
+  - "zero two bae"
+  - "zero two chan"
+  - "onee chan"
+
+# ============================================================================
+# Data Generation
+# ============================================================================
+n_samples: 6000
+n_samples_val: 2000
+n_background_samples: 3000
+n_background_samples_val: 500
+tts_batch_size: 50
+
+custom_negative_phrases:
+  - "zero"
+  - "two"
+  - "hero two"
+  - "zero hero"
+  - "zero too"
+  - "hero to"
+  - "serenade"
+  - "say hello"
+  - "hey darling"
+  - "number two"
+  - "say zero"
+  - "say two"
+  - "zero one"
+  - "zero three"
+  - "zero point"
+  - "oh two"
+  - "hey hero"
+  - "two zero"
+  - "zero tu"
+  - "hi zero"
+  - "hey two"
+  - "hey hero two"
+
+# ============================================================================
+# TTS Parameters (maximum speaker diversity)
+# ============================================================================
+noise_scales: [0.98, 1.0]
+noise_scale_ws: [0.98, 1.0]
+length_scales: [0.75, 0.85, 1.0, 1.15, 1.25]
+slerp_weights: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+
+# ============================================================================
+# Paths
+# ============================================================================
+data_dir: ./data
+output_dir: ./output
+
+# ============================================================================
+# Augmentation (heavy for robustness)
+# ============================================================================
+augmentation:
+  clip_duration: 2.0
+  batch_size: 16
+  rounds: 3
+  background_paths: [./data/backgrounds]
+  rir_paths: [./data/rirs]
+
+# ============================================================================
+# Model Architecture (best accuracy)
+# ============================================================================
+model:
+  model_type: conv_attention
+  model_size: large
+
+# ============================================================================
+# Training (production-grade)
+# ============================================================================
+steps: 30000
+learning_rate: 0.0001
+weight_decay: 0.01
+label_smoothing: 0.05
+max_negative_weight: 5000
+target_fp_per_hour: 0.5
+
+batch_n_per_class:
+  positive: 64
+  adversarial_negative: 64
+  ACAV100M_sample: 1024
+  background_noise: 50
